@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AulaSana — Control de Salones e Inspección{% endblock %}</title>
+    <!-- SEO Optimization -->
+    <meta name="description" content="AulaSana es un sistema de inspección y control de limpieza, orden y recursos de aulas y laboratorios de informática.">
+    <meta name="keywords" content="salón teórico, aula de informática, control de salones, limpieza, orden, equipos, flask">
+    <meta name="author" content="AulaSana App">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body id="app-body">
+    <div class="glass-bg-blur"></div>
+    <div class="glass-bg-blur-secondary"></div>
+    
+    <div class="app-container" id="main-app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-main-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AulaSana</h1>
+                    <span>Control de Salones de la Institución</span>
+                </div>
+            </div>
+            <div class="header-actions" id="auth-header-actions">
+                <!-- Se cargará dinámicamente con JS -->
+                <span class="date-badge">
+                    <i class="fa-regular fa-calendar-days"></i> <span id="header-date">Cargando...</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content-layout" id="app-main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer" id="app-main-footer">
+            <p>&copy; 2026 AulaSana — Control de Salones. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

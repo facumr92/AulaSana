@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block title %}AulaSana — Gestión y Control de Aulas{% endblock %}
+
+{% block content %}
+<!-- View 1: Authentication (Show when not logged in) -->
+<section class="auth-view glass-panel" id="auth-view-container">
+    <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login-btn">Iniciar Sesión</button>
+        <button class="auth-tab" id="tab-register-btn">Registrarse</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="auth-form active-form">
+        <h2 class="auth-title">Identificación de Profesor</h2>
+        <p class="auth-subtitle">Ingrese sus credenciales institucionales</p>
+        
+        <div class="form-group">
+            <label for="login-email">Correo Electrónico <span class="required">*</span></label>
+            <input type="email" id="login-email" name="email" placeholder="ejemplo@institucion.edu" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="login-password">Contraseña <span class="required">*</span></label>
+            <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-right-to-bracket"></i> Acceder
+        </button>
+    </form>
+
+    <!-- Register Form -->
+    <form id="register-form" class="auth-form">
+        <h2 class="auth-title">Registro de Profesor</h2>
+        <p class="auth-subtitle">Cree una cuenta para reportar el estado de las aulas</p>
+        
+        <div class="form-group">
+            <label for="reg-name">Nombre Completo <span class="required">*</span></label>
+            <input type="text" id="reg-name" name="name" placeholder="Prof. Juan Pérez" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="reg-email">Correo Electrónico <span class="required">*</span></label>
+            <input type="email" id="reg-email" name="email" placeholder="juan.perez@institucion.edu" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="reg-password">Contraseña <span class="required">*</span></label>
+            <input type="password" id="reg-password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-user-plus"></i> Registrarse y Entrar
+        </button>
+    </form>
+</section>
+
+<!-- View 2: Dashboard (Show when logged in) -->
+<div class="dashboard-view hidden" id="dashboard-view-container">
+    
+    <!-- Stats Cards -->
+    <section class="dashboard-stats" id="dashboard-stats-section">
+        <div class="stat-card glass-panel">
+            <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-door-open"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Total Salones</span>
+                <h3 class="stat-value" id="stat-rooms-value">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+            <div class="stat-icon icon-purple">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Aulas Informática</span>
+                <h3 class="stat-value" id="stat-labs-value">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+            <div class="stat-info-simple">
+                <span class="stat-label">Aulas Teóricas</span>
+                <h3 class="stat-value" id="stat-theories-value">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+            <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-clipboard-list"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Inspecciones Totales</span>
+                <h3 class="stat-value" id="stat-inspections-value">0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel" id="attention-card">
+            <div class="stat-icon icon-red" id="attention-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Requieren Atención</span>
+                <h3 class="stat-value" id="stat-attention-value">0</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grid Columns -->
+    <div class="content-grid">
+        
+        <!-- Left Side: Forms (Cargar Salón & Nueva Inspección) -->
+        <aside class="left-panel">
+            <!-- Add Classroom Form -->
+            <section class="glass-panel form-section" id="add-room-panel">
+                <h2 class="section-title"><i class="fa-solid fa-plus"></i> Cargar Salón</h2>
+                <form id="add-room-form" autocomplete="off">
+                    <div class="form-group">
+                        <label for="room-name">Nombre / Código del Salón <span class="required">*</span></label>
+                        <input type="text" id="room-name" name="name" placeholder="Ej. Laboratorio B o Aula 102" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-type">Tipo de Salón <span class="required">*</span></label>
+                        <select id="room-type" name="room_type" required>
+                            <option value="" disabled selected>Seleccione el tipo...</option>
+                            <option value="Teórico">📖 Salón Teórico</option>
+                            <option value="Informática">💻 Aula de Informática</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Registrar Salón
+                    </button>
+                </form>
+            </section>
+
+            <!-- Submit Inspection Form -->
+            <section class="glass-panel form-section" id="add-inspection-panel">
+                <h2 class="section-title"><i class="fa-solid fa-clipboard-check"></i> Nueva Inspección</h2>
+                <form id="add-inspection-form" autocomplete="off">
+                    
+                    <div class="form-group">
+                        <label for="inspection-room-select">Seleccionar Salón <span class="required">*</span></label>
+                        <select id="inspection-room-select" name="classroom_id" required>
+                            <option value="" disabled selected>Cargando salones...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ins-cleanliness">Limpieza <span class="required">*</span></label>
+                            <select id="ins-cleanliness" name="cleanliness" required>
+                                <option value="Excelente">🟢 Excelente</option>
+                                <option value="Bueno" selected>🟡 Bueno</option>
+                                <option value="Regular">🟠 Regular</option>
+                                <option value="Malo">🔴 Malo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="ins-order">Orden <span class="required">*</span></label>
+                            <select id="ins-order" name="order_found" required>
+                                <option value="Excelente">🟢 Excelente</option>
+                                <option value="Bueno" selected>🟡 Bueno</option>
+                                <option value="Regular">🟠 Regular</option>
+                                <option value="Malo">🔴 Malo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Checklist Container (Populated via JS based on selected room type) -->
+                    <div class="dynamic-checklist" id="dynamic-checklist-container">
+                        <div class="checklist-placeholder">
+                            <p><i class="fa-solid fa-arrow-pointer"></i> Seleccione un salón para ver su checklist correspondiente.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ins-comments">Comentarios y Observaciones</label>
+                        <textarea id="ins-comments" name="comments" placeholder="Ej. Teclado faltante en PC 4, cables sueltos detrás del proyector..." rows="3"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btn-submit-inspection">
+                        <i class="fa-solid fa-check-double"></i> Guardar Reporte
+                    </button>
+                </form>
+            </section>
+        </aside>
+
+        <!-- Right Side: Rooms Grid & Inspections Log -->
+        <section class="right-panel">
+            
+            <!-- Classrooms Status Grid -->
+            <div class="right-panel-section">
+                <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> Estado Actual de Salones</h2>
+                <div class="classrooms-grid" id="classrooms-grid-container">
+                    <div class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Cargando salones...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inspections Log -->
+            <div class="right-panel-section">
+                <div class="inspections-header">
+                    <h2 class="section-title"><i class="fa-solid fa-history"></i> Historial de Reportes</h2>
+                    
+                    <!-- Quick search and filter -->
+                    <div class="inspections-filters">
+                        <div class="search-group">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="inspection-search-input" placeholder="Filtrar por salón...">
+                        </div>
+                        <select id="inspection-filter-type">
+                            <option value="all">Todos los tipos</option>
+                            <option value="Teórico">📖 Teóricos</option>
+                            <option value="Informática">💻 Informática</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="inspections-list" id="inspections-list-container">
+                    <div class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Cargando reportes...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
